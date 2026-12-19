@@ -1,94 +1,30 @@
-# ─────────────────────────────────────────────────────────────────
-#  robots.txt — TaskRoom (https://taskroom.in)
-#  Last updated: 2026-07-01
-# ─────────────────────────────────────────────────────────────────
+# robots.txt — TaskRoom (https://taskroom.in)
+# Every crawler below gets the same rules. Stacked User-agent lines share
+# one rule set, so Googlebot/Bingbot no longer skip the Disallow lines.
 
-# ── All well-behaved crawlers ─────────────────────────────────────
 User-agent: *
-
-# Public, indexable pages
-Allow: /$
-Allow: /features$
-Allow: /features/
-Allow: /mobile-app$
-Allow: /mobile-app/
-Allow: /pricing$
-Allow: /pricing/
-Allow: /industries$
-Allow: /industries/
-
-# Static assets Google needs to render pages
-Allow: /assets/css/
-Allow: /assets/js/
-Allow: /assets/img/
-Allow: /app_icon.png
-Allow: /og-image.png
-Allow: /manifest.json
-
-# Block server-side / API routes — not indexable content
-Disallow: /api/
-Disallow: /api
-
-# Retired — app is now distributed via Google Play, not self-hosted APK
-Disallow: /download/
-
-# Block SPA auth/session routes
-Disallow: /?login=
-Disallow: /?signup=
-
-# Block internal config artifacts
-Disallow: /.vscode/
-Disallow: /README.md
-
-# Crawl-delay hint (polite to smaller crawlers)
-Crawl-delay: 5
-
-# ── Googlebot specific ────────────────────────────────────────────
 User-agent: Googlebot
-Allow: /
-Disallow: /api/
-Crawl-delay: 0
-
-# ── Googlebot Image ───────────────────────────────────────────────
 User-agent: Googlebot-Image
-Allow: /assets/img/
-Allow: /app_icon.png
-Allow: /og-image.png
-
-# ── Bingbot ───────────────────────────────────────────────────────
 User-agent: Bingbot
-Allow: /
-Disallow: /api/
-Crawl-delay: 3
-
-# ── AI search / answer-engine crawlers — allowed for AEO visibility ─
+User-agent: Applebot
 User-agent: GPTBot
-Allow: /
-Disallow: /api/
-
 User-agent: ChatGPT-User
-Allow: /
-Disallow: /api/
-
+User-agent: OAI-SearchBot
 User-agent: PerplexityBot
-Allow: /
-Disallow: /api/
-
+User-agent: Perplexity-User
 User-agent: ClaudeBot
-Allow: /
-Disallow: /api/
-
+User-agent: Claude-User
+User-agent: Claude-SearchBot
 User-agent: anthropic-ai
-Allow: /
-Disallow: /api/
-
 User-agent: Google-Extended
-Allow: /
-
-# ── CCBot (Common Crawl — feeds many AI training sets) ────────────
 User-agent: CCBot
 Allow: /
 Disallow: /api/
+Disallow: /download/
+Disallow: /?login=
+Disallow: /?signup=
+Disallow: /README.md
+Disallow: /README-SEO.md
+Disallow: /.vscode/
 
-# ── Sitemap location ─────────────────────────────────────────────
 Sitemap: https://taskroom.in/sitemap.xml
