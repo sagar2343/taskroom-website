@@ -236,7 +236,7 @@ async function startUpgrade(plan, label, amount) {
     const rzp = new window.Razorpay({
       key: o.razorpayKeyId, amount: o.totalAmountPaise, currency: 'INR',
       name: 'TaskRoom', order_id: o.orderId,
-      description: `${o.planLabel || label} — ${_billingCycle === 'annual' ? 'Annual (Save 16%)' : 'Monthly'}`,
+      description: `${o.planLabel || label} — ${_billingCycle === 'annual' ? 'Annual' : 'Monthly'}`,
       prefill: { email: userEmail, contact: _user?.mobile || '' },
       notes: { plan, billingCycle: _billingCycle, orgId: _org?._id || '' },
       theme: { color: '#137fec' },

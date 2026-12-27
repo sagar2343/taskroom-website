@@ -146,7 +146,7 @@ function selectLandingPlan(plan, el) {
 
 function openCreateOrgWithPlan(plan) {
   clearA('alert-create');
-  const labels = { starter: 'Starter (₹199/month)', growth: 'Growth — 14-day trial free', business: 'Business — 14-day trial free', enterprise: 'Enterprise' };
+  const labels = { starter: 'Starter', growth: 'Growth — 14-day trial free', business: 'Business — 14-day trial free', enterprise: 'Enterprise' };
   const sub = document.querySelector('#modal-create .modal-sub');
   if (sub) sub.textContent = `Setting up your workspace on the ${labels[plan] || plan} plan.`;
   openM('modal-create');
@@ -184,7 +184,7 @@ function updateLandCalc() {
     plansMap = _landingPlans
       .filter(p => !p.isContactSales)
       .reduce((acc, p) => {
-        acc[p.monthlyPrice] = {
+        acc[p.slug] = {
           label:   p.label,
           slug:    p.slug,
           maxEmp:  p.maxEmployees === -1 ? Infinity : p.maxEmployees,
@@ -199,36 +199,36 @@ function updateLandCalc() {
     );
   }
 
-  const base = parseInt(planEl.value) || 499;
+  const base = planEl.value;
   // ✅ Check yearly toggle state
   const isYearly   = !!($('l-yearly-toggle')?.checked);
   let   plan       = plansMap[base] || Object.values(plansMap)[0];
-  let   totalBase  = base;          // monthly price used for display
+  let totalBase = plan?.monthly ?? 0; // monthly price used for display
   let   note       = '';
 
-  const maxEmp = plan?.maxEmp === Infinity ? 9999 : (plan?.maxEmp ?? 9999);
+  let maxEmp = plan?.maxEmp === Infinity ? 9999 : (plan?.maxEmp ?? 9999);
 
   if (emps > maxEmp) {
     const fitting = Object.entries(plansMap)
-      .sort((a, b) => Number(a[0]) - Number(b[0]))
+      .sort((a, b) => a[1].monthly - b[1].monthly)
       .find(([, p]) => p.maxEmp === Infinity || p.maxEmp >= emps);
 
     if (fitting) {
-      totalBase = Number(fitting[0]);
-      plan      = fitting[1];
+      totalBase = fitting[1].monthly;
+      plan      = fitting[1]; maxEmp = plan.maxEmp;
       note      = `⬆ ${plan.label} plan recommended for ${emps} employees`;
     } else {
-      totalBase = 1999;
+      totalBase = null; plan = null;
       note      = `⬆ Enterprise plan — contact us for ${emps}+ employees`;
     }
   }
 
   // ✅ Show monthly or effective-monthly-from-yearly
-  const displayMonthly = isYearly && plan?.yearly
+  const displayMonthly = isYearly && plan?.yearly != null
     ? Math.round(plan.yearly / 12)
     : totalBase;
 
-  const annual = isYearly && plan?.yearly
+  const annual = isYearly && plan?.yearly != null
     ? plan.yearly
     : totalBase * 12;
 
@@ -237,9 +237,9 @@ function updateLandCalc() {
     if (e) { e.textContent = val; if (style) Object.assign(e.style, style); }
   };
 
-  setEl('l-calc-total',    fmtINR(displayMonthly));
-  setEl('l-calc-annual',   `= ${fmtINR(annual)}/year${isYearly ? ' (billed yearly)' : ''}`);
-  setEl('l-calc-base',     fmtINR(displayMonthly));
+  setEl('l-calc-total', totalBase === null ? 'Contact us' : fmtINR(displayMonthly));
+  setEl('l-calc-annual', totalBase === null ? '' : '≈ ' + fmtINR(annual) + '/year' + (isYearly && plan?.yearly != null ? ' (billed yearly)' : ''));
+  setEl('l-calc-base', totalBase === null ? '—' : fmtINR(displayMonthly));
   setEl('l-calc-seat-lbl', `Employees (${emps})`);
   setEl('l-calc-seat',
     emps <= maxEmp ? 'Included' : 'Exceeds plan limit',
@@ -248,7 +248,7 @@ function updateLandCalc() {
 
   const hoursSaved = emps * 3.5;
   const moneySaved = hoursSaved * 4 * 150;
-  setEl('l-calc-time-saved', `${Math.round(hoursSaved)}hrs/week · ${fmtINR(Math.round(moneySaved))}/month saved`);
+  const savings = $('l-calc-time-saved'); if (savings) savings.style.display = 'none';
 
   const warnEl = $('l-calc-warn');
   if (warnEl) { warnEl.textContent = note; warnEl.style.display = note ? 'block' : 'none'; }
@@ -266,7 +266,7 @@ async function loadLandingPlans() {
   try {
     const res = await fetch(BASE + '/billing/plans');
     const d   = await res.json();
-    if (!d.success || !d.data?.length) return;
+    if (!res.ok || !d.success || !d.data?.length) throw new Error('No plans available');
     _landingPlans = d.data;
     renderLandingPricingGrid(_landingPlans, false);
     renderLandingPlanChooser(_landingPlans);
@@ -275,6 +275,7 @@ async function loadLandingPlans() {
     console.warn('[loadLandingPlans]', e);
     const grid = $('l-pricing-grid');
     if (grid) grid.innerHTML = `<div style="grid-column:1/-1;padding:40px;text-align:center;color:var(--red);font-size:13px">Failed to load pricing. <a href="mailto:support@taskroom.in" style="color:var(--primary-light)">Contact us</a>.</div>`;
+    const chooser = $('l-plan-chooser-grid'); if (chooser) chooser.innerHTML = '<p style="grid-column:1/-1;text-align:center">Plans are unavailable. <a href="mailto:support@taskroom.in">Contact us</a>.</p>';
   }
 }
 
@@ -304,14 +305,12 @@ function renderLandingPricingGrid(plans, yearly) {
     } else {
       const display = yearly && yearlyTotal ? Math.round(yearlyTotal / 12) : monthly;
       priceHtml = `<div class="l-price-amount"><sup>&#8377;</sup><span class="lp-amount">${display}</span></div>
-        <div class="l-price-period"><span class="lp-period">${yearly ? 'per month (billed yearly)' : 'per month'}</span></div>
-        <div class="l-price-yearly">&#8377;${yearlyTotal.toLocaleString('en-IN')}/year · save &#8377;${annualSaving.toLocaleString('en-IN')}</div>`;
+        <div class="l-price-period"><span class="lp-period">${yearly && yearlyTotal ? 'per month (billed yearly)' : 'per month'}</span></div>
+        <div class="l-price-yearly">${yearlyTotal > 0 ? fmtINR(yearlyTotal) + '/year' : ''}</div>`;
     }
 
-    const lv = v => (v == null || v === -1 || v === 99999) ? 'Unlimited' : v;
-    const limitsLine = isEnterprise
-      ? 'Unlimited employees · Rooms · Managers'
-      : `Up to ${lv(p.maxEmployees)} employees · ${lv(p.maxRooms)} Rooms · ${lv(p.maxManagers)} Manager${(p.maxManagers != null && p.maxManagers !== 1) ? 's' : ''}`;
+    const lv = v => v == null ? '—' : (v === -1 || v === 99999 ? 'Unlimited' : v);
+    const limitsLine = 'Employees: ' + lv(p.maxEmployees) + ' · Rooms: ' + lv(p.maxRooms) + ' · Managers: ' + lv(p.maxManagers);
 
     const prevLabel   = plans[plans.indexOf(p) - 1]?.label;
     const allFeatures = [...(prevLabel && !isEnterprise ? [`Everything in ${prevLabel}`] : []), ...(p.featureLabels || [])].slice(0, 7);
@@ -375,11 +374,11 @@ function updateLandCalcFromPlans(plans) {
   const sel = $('l-calc-plan');
   if (!sel) return;
   sel.innerHTML = plans.filter(p => !p.isContactSales).map(p =>
-    `<option value="${p.monthlyPrice}" data-max="${p.maxEmployees}" data-yearly="${p.yearlyPrice}" ${p.slug === 'growth' ? 'selected' : ''}>
+    `<option value="${p.slug}" data-max="${p.maxEmployees}" data-yearly="${p.yearlyPrice}" ${p.slug === 'growth' ? 'selected' : ''}>
       ${esc(p.label)} (₹${p.monthlyPrice.toLocaleString('en-IN')}/month — up to ${p.maxEmployees === -1 ? 'unlimited' : p.maxEmployees} emp)
     </option>`
   ).join('');
-  updateLandCalc();
+  if (sel.options.length) { updateLandCalc(); const calc = $('l-calc-wrap'); if (calc) calc.style.display = ''; }
 }
 
 /* ── Invite helper ───────────────────────────────────────────── */

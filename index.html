@@ -184,9 +184,9 @@
           {"@type":"Question","name":"How does the digital signature work?","acceptedAnswer":{"@type":"Answer","text":"When a task step requires a signature, the customer draws on the employee's phone screen. It's captured as an image, timestamped, and stored permanently with the step — fully visible to managers in the dashboard."}},
           {"@type":"Question","name":"Can I export attendance for payroll?","acceptedAnswer":{"@type":"Answer","text":"Yes. Growth and Business plans include one-click PDF and Excel export of attendance records, filterable by employee and date range."}},
           {"@type":"Question","name":"What happens when my trial ends?","acceptedAnswer":{"@type":"Answer","text":"Your account automatically downgrades to the Starter plan. Your data is preserved. You'll just lose access to features above your plan tier."}},
-          {"@type":"Question","name":"What's the difference between plans?","acceptedAnswer":{"@type":"Answer","text":"Plans differ by employee count, rooms, managers, and features. Starter (₹199) is for very small teams. Growth (₹499) adds live tracking and analytics. Business (₹999) adds performance dashboards and advanced reports. Enterprise is fully custom."}},
+          {"@type":"Question","name":"What's the difference between plans?","acceptedAnswer":{"@type":"Answer","text":"Plans differ by employee count, rooms, managers, and features. See current pricing and limits on the pricing page."}},
           {"@type":"Question","name":"How does TaskRoom stop fake GPS check-ins?","acceptedAnswer":{"@type":"Answer","text":"TaskRoom uses geofenced attendance, so employees can only check in from real GPS coordinates inside an approved radius. Combined with photo proof and digital signatures per task, it prevents mock-location apps and buddy punching that spreadsheet or SMS-based tracking can't catch."}},
-          {"@type":"Question","name":"What is the best field employee tracking app for a small business in India?","acceptedAnswer":{"@type":"Answer","text":"For small teams, TaskRoom's Starter plan (₹199/month) covers GPS attendance, task assignment, and photo proof without the enterprise pricing or setup time of legacy workforce-management platforms — most teams are live within a day."}},
+          {"@type":"Question","name":"What is the best field employee tracking app for a small business in India?","acceptedAnswer":{"@type":"Answer","text":"TaskRoom combines GPS attendance, task assignment, and photo proof. See current plans and limits on the pricing page."}},
           {"@type":"Question","name":"How is TaskRoom different from other field tracking apps?","acceptedAnswer":{"@type":"Answer","text":"TaskRoom combines field task tracking with geofenced attendance and photo or signature proof for configured steps. Managers can review task progress in one place."}}
         ]
       }
@@ -390,8 +390,7 @@
     <div class="proof-stat"><div class="proof-stat-val">14s</div><div class="proof-stat-lbl">Average GPS ping interval</div></div>
     <div class="proof-stat"><div class="proof-stat-val">4</div><div class="proof-stat-lbl">Proof types per step</div></div>
     <div class="proof-stat"><div class="proof-stat-val">&lt;30m</div><div class="proof-stat-lbl">Setup time for your team</div></div>
-    <div class="proof-stat"><div class="proof-stat-val">₹199</div><div class="proof-stat-lbl">Starting price per month</div></div>
-  </div>
+  </div>>
 
   <!-- ── PROBLEM ───────────────────────────────────────────────── -->
   <section class="l-section" id="l-problem" aria-labelledby="problem-heading">
@@ -692,14 +691,14 @@
       <div class="l-section-center l-fade-up">
         <p class="l-section-label">Pricing</p>
         <h2 class="l-h2" id="pricing-heading">Startup-friendly pricing.<br>Scale as you grow.</h2>
-        <p class="l-section-sub">Start lean. Every plan includes a 14-day trial. No credit card required.</p>
+        <p class="l-section-sub">Compare current plans and choose the right fit for your team.</p>
         <div class="l-pricing-toggle" aria-label="Billing cycle">
           <span>Monthly</span>
           <label class="l-toggle-switch">
             <input type="checkbox" id="l-yearly-toggle" onchange="updateLandingPricing(this.checked)" aria-label="Switch to yearly billing">
             <span class="l-toggle-slider"></span>
           </label>
-          <span>Yearly <span class="l-save-badge">Save 16%</span></span>
+          <span>Yearly </span>
         </div>
       </div>
       <div class="l-pricing-grid l-fade-up" id="l-pricing-grid">
@@ -710,7 +709,7 @@
       </div>
 
       <!-- ROI Calculator -->
-      <div class="l-calc-wrap l-fade-up" aria-label="ROI Calculator">
+      <div class="l-calc-wrap l-fade-up" id="l-calc-wrap" style="display:none" aria-label="ROI Calculator">
         <h3 class="l-calc-title">💰 Estimate your monthly cost</h3>
         <div class="l-calc-grid">
           <div class="l-calc-inputs">
@@ -813,7 +812,7 @@
         </div>
         <div class="l-faq-item" role="listitem">
           <button class="l-faq-q" aria-expanded="false">What's the difference between plans?<span class="l-faq-arrow" aria-hidden="true">▾</span></button>
-          <div class="l-faq-a">Plans differ by employee count, rooms, managers, and features. Starter (₹199) is for very small teams. Growth (₹499) adds live tracking and analytics. Business (₹999) adds performance dashboards and advanced reports. Enterprise is fully custom.</div>
+          <div class="l-faq-a">Plans differ by employee count, rooms, managers, and features. See current pricing and limits on the pricing page.</div>
         </div>
         <div class="l-faq-item" role="listitem">
           <button class="l-faq-q" aria-expanded="false">How does TaskRoom stop fake GPS check-ins?<span class="l-faq-arrow" aria-hidden="true">▾</span></button>
@@ -821,7 +820,7 @@
         </div>
         <div class="l-faq-item" role="listitem">
           <button class="l-faq-q" aria-expanded="false">What is the best field employee tracking app for a small business in India?<span class="l-faq-arrow" aria-hidden="true">▾</span></button>
-          <div class="l-faq-a">For small teams, TaskRoom's Starter plan (₹199/month) covers GPS attendance, task assignment, and photo proof without the enterprise pricing or setup time of legacy workforce-management platforms — most teams are live within a day.</div>
+          <div class="l-faq-a">TaskRoom combines GPS attendance, task assignment, and photo proof. See current plans and limits on the pricing page.</div>
         </div>
         <div class="l-faq-item" role="listitem">
           <button class="l-faq-q" aria-expanded="false">How is TaskRoom different from other field tracking apps?<span class="l-faq-arrow" aria-hidden="true">▾</span></button>
@@ -1179,37 +1178,7 @@
       <div><div class="modal-title">Choose Your Plan</div><div class="modal-sub">Start lean. Scale as you grow. 14-day trial included on Growth &amp; Business.</div></div>
       <div class="modal-close" onclick="closeM('modal-plan-chooser')" role="button" tabindex="0" aria-label="Close">✕</div>
     </div>
-    <div id="l-plan-chooser-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:8px">
-      <div onclick="selectLandingPlan('starter',this)" class="plan-chooser-card" role="button" tabindex="0" style="border:2px solid var(--border);border-radius:var(--r);padding:20px;cursor:pointer;transition:all .2s;background:var(--surface2)">
-        <div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px">Starter</div>
-        <div style="font-size:32px;font-weight:900;letter-spacing:-1.5px;margin-bottom:2px">₹199<span style="font-size:14px;font-weight:400;color:var(--text2)">/mo</span></div>
-        <div style="font-size:11px;color:var(--text3);margin-bottom:14px">₹1,999/year · 5 employees · 2 rooms</div>
-        <ul style="list-style:none;font-size:12.5px;color:var(--text2);display:flex;flex-direction:column;gap:6px"><li>✓ Basic task management</li><li>✓ Attendance tracking</li><li>✓ Task proof upload</li><li style="color:var(--text3)">– GPS route trace</li><li style="color:var(--text3)">– Analytics</li></ul>
-        <button class="btn btn-ghost w-full" style="margin-top:16px;font-size:13px">Get started →</button>
-      </div>
-      <div onclick="selectLandingPlan('growth',this)" class="plan-chooser-card" role="button" tabindex="0" style="border:2px solid var(--primary);border-radius:var(--r);padding:20px;cursor:pointer;transition:all .2s;background:linear-gradient(160deg,var(--surface),rgba(19,127,236,.06));position:relative">
-        <div style="position:absolute;top:-12px;left:16px;background:linear-gradient(90deg,var(--primary),#4a9ff5);color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:99px">MOST POPULAR</div>
-        <div style="font-size:11px;font-weight:700;color:var(--primary-light);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;margin-top:8px">Growth</div>
-        <div style="font-size:32px;font-weight:900;letter-spacing:-1.5px;margin-bottom:2px">₹499<span style="font-size:14px;font-weight:400;color:var(--text2)">/mo</span></div>
-        <div style="font-size:11px;color:var(--text3);margin-bottom:14px">₹4,999/year · 25 employees · 10 rooms</div>
-        <ul style="list-style:none;font-size:12.5px;color:var(--text2);display:flex;flex-direction:column;gap:6px"><li>✓ Everything in Starter</li><li style="color:var(--green)">✓ Live GPS tracking</li><li style="color:var(--green)">✓ Attendance analytics</li><li style="color:var(--green)">✓ PDF &amp; Excel export</li><li>✓ Task history</li></ul>
-        <button class="btn btn-primary w-full" style="margin-top:16px;font-size:13px">Start 14-day trial →</button>
-      </div>
-      <div onclick="selectLandingPlan('business',this)" class="plan-chooser-card" role="button" tabindex="0" style="border:2px solid var(--border);border-radius:var(--r);padding:20px;cursor:pointer;transition:all .2s;background:var(--surface2)">
-        <div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px">Business</div>
-        <div style="font-size:32px;font-weight:900;letter-spacing:-1.5px;margin-bottom:2px">₹999<span style="font-size:14px;font-weight:400;color:var(--text2)">/mo</span></div>
-        <div style="font-size:11px;color:var(--text3);margin-bottom:14px">₹9,999/year · 75 employees · 30 rooms</div>
-        <ul style="list-style:none;font-size:12.5px;color:var(--text2);display:flex;flex-direction:column;gap:6px"><li>✓ Everything in Growth</li><li>✓ Performance dashboard</li><li>✓ Route history</li><li>✓ Advanced reports</li><li>✓ Priority support</li></ul>
-        <button class="btn btn-ghost w-full" style="margin-top:16px;font-size:13px">Start free trial →</button>
-      </div>
-      <div onclick="selectLandingPlan('enterprise',this)" class="plan-chooser-card" role="button" tabindex="0" style="border:2px solid var(--border);border-radius:var(--r);padding:20px;cursor:pointer;transition:all .2s;background:var(--surface2)">
-        <div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px">Enterprise</div>
-        <div style="font-size:24px;font-weight:900;letter-spacing:-1px;margin-bottom:2px;margin-top:4px">Custom</div>
-        <div style="font-size:11px;color:var(--text3);margin-bottom:14px">₹1,999+/month · Unlimited</div>
-        <ul style="list-style:none;font-size:12.5px;color:var(--text2);display:flex;flex-direction:column;gap:6px"><li>✓ Full custom solution</li><li>✓ Priority support</li><li>✓ White-label option</li><li>✓ API access</li><li>✓ SLA guarantee</li></ul>
-        <button class="btn btn-ghost w-full" style="margin-top:16px;font-size:13px">Talk to sales →</button>
-      </div>
-    </div>
+    <div id="l-plan-chooser-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:8px"><p style="grid-column:1/-1;text-align:center">Loading current plans...</p>></div>
     <p style="text-align:center;font-size:12px;color:var(--text3);margin-top:6px">All plans start with a 14-day trial. No credit card required.</p>
   </div>
 </div>
@@ -1412,8 +1381,8 @@
 ════════════════════════════════════════════════════════════ -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="assets/js/core.js?v=20261201"></script>
-<script src="assets/js/landing.js?v=20261201"></script>
-<script src="assets/js/auth.js?v=20261201"></script>
+<script src="assets/js/landing.js?v=20261227"></script>
+<script src="assets/js/auth.js?v=20261227"></script>
 <script src="assets/js/dashboard.js?v=20261201"></script>
 <script src="assets/js/tasks.js?v=20261201"></script>
 <script src="assets/js/phone-slider.js" defer></script>
