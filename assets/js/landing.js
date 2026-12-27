@@ -344,9 +344,9 @@ function renderLandingPlanChooser(plans) {
     const isEnterprise = !!p.isContactSales;
     const monthly      = p.monthlyPrice || 0;
     const yearlyTotal  = p.yearlyPrice  || 0;
-    const lv = v => (v === -1 || v === 99999) ? 'Unlimited' : v;
+    const lv = v => v == null ? '—' : (v === -1 || v === 99999 ? 'Unlimited' : v);
     const subtitle = isEnterprise
-      ? `₹${monthly.toLocaleString('en-IN')}+/month · Unlimited`
+      ? `${monthly > 0 ? '₹' + monthly.toLocaleString('en-IN') + '+/month' : 'Contact sales'} · ${lv(p.maxEmployees)} emp · ${lv(p.maxRooms)} rooms`
       : `₹${yearlyTotal.toLocaleString('en-IN')}/year · ${lv(p.maxEmployees)} emp · ${lv(p.maxRooms)} rooms`;
 
     const feats    = (p.featureLabels || []).slice(0, 5).map(f => `<li>&#10003; ${esc(f)}</li>`).join('');
