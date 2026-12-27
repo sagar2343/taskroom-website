@@ -187,7 +187,7 @@
           {"@type":"Question","name":"What's the difference between plans?","acceptedAnswer":{"@type":"Answer","text":"Plans differ by employee count, rooms, managers, and features. Starter (₹199) is for very small teams. Growth (₹499) adds live tracking and analytics. Business (₹999) adds performance dashboards and advanced reports. Enterprise is fully custom."}},
           {"@type":"Question","name":"How does TaskRoom stop fake GPS check-ins?","acceptedAnswer":{"@type":"Answer","text":"TaskRoom uses geofenced attendance, so employees can only check in from real GPS coordinates inside an approved radius. Combined with photo proof and digital signatures per task, it prevents mock-location apps and buddy punching that spreadsheet or SMS-based tracking can't catch."}},
           {"@type":"Question","name":"What is the best field employee tracking app for a small business in India?","acceptedAnswer":{"@type":"Answer","text":"For small teams, TaskRoom's Starter plan (₹199/month) covers GPS attendance, task assignment, and photo proof without the enterprise pricing or setup time of legacy workforce-management platforms — most teams are live within a day."}},
-          {"@type":"Question","name":"How is TaskRoom different from other field tracking apps?","acceptedAnswer":{"@type":"Answer","text":"Most field tracking apps only log GPS location. TaskRoom also requires photo proof and digital signatures to close out each task step, and uses geofencing to verify attendance is real — so managers get proof of work completed, not just a location pin."}}
+          {"@type":"Question","name":"How is TaskRoom different from other field tracking apps?","acceptedAnswer":{"@type":"Answer","text":"TaskRoom combines field task tracking with geofenced attendance and photo or signature proof for configured steps. Managers can review task progress in one place."}}
         ]
       }
     ]
@@ -197,7 +197,7 @@
   <!-- ── CSS ──────────────────────────────────────────────────── -->
   <link rel="stylesheet" href="assets/css/tokens.css?v=20261201">
   <link rel="stylesheet" href="assets/css/base.css?v=20261201">
-  <link rel="stylesheet" href="assets/css/landing.css?v=20261201">
+  <link rel="stylesheet" href="assets/css/landing.css?v=20261227">
   <link rel="stylesheet" href="assets/css/dashboard.css?v=20261201">
   <link rel="stylesheet" href="assets/css/patch.css?v=20261201">
   <link rel="stylesheet" href="assets/css/tasks.css?v=20261201">
@@ -266,6 +266,7 @@
      LANDING VIEW
 ════════════════════════════════════════════════════════════ -->
 <div id="landing-view">
+  <main id="main-content">
 
   <!-- ── HERO ─────────────────────────────────────────────────── -->
   <section class="l-hero-section" id="hero" aria-labelledby="hero-headline">
@@ -292,12 +293,8 @@
         <br><span class="line-accent">Built for the Field.</span>
       </h1>
 
-      <p class="hero-sub">
-        Know exactly where your field employees are, what work they completed, and track
-        attendance, routes, proof-of-work, and productivity in real time.
-      </p>
 
-      <p class="hero-answer" style="max-width:640px;margin:14px 0 0;color:var(--text2);font-size:14.5px;line-height:1.7">
+      <p class="hero-sub hero-answer">
         TaskRoom is field employee task management and GPS tracking software for Indian businesses. Assign multi-step tasks to delivery, sales and service teams, track progress and routes, and collect photo or signature proof when configured. Geofenced attendance supports check-ins.
       </p>
 
@@ -312,10 +309,6 @@
         </a>
       </div>
 
-      <div class="hero-trust" role="list">
-        <!-- trust items unchanged -->
-        ...
-      </div>
     </div>
 
     <!-- Floating Dashboard -->
@@ -472,14 +465,14 @@
       <div class="l-diff-block l-fade-up">
         <div>
           <p class="l-section-label" style="margin-bottom:10px">Our differentiator</p>
-          <h3 class="l-diff-title">The only tool that shows <span>proof</span> — not just presence.</h3>
-          <p class="l-diff-desc">GPS alone is table-stakes. Every competitor has it. What TaskRoom has is GPS + photo + customer signature + geo-fenced step completion — all in a single task flow. That's genuinely hard to build, and genuinely valuable to any manager who's been burnt by employees faking check-ins.</p>
+          <h3 class="l-diff-title">See  <span>proof</span> — not just presence.</h3>
+          <p class="l-diff-desc">Track task progress and routes in one place. When configured, teams can collect photo or signature proof for task steps, while geofenced attendance supports check-ins.</p>
         </div>
         <div class="l-diff-proof">
-          <div class="l-proof-step"><div class="l-step-icon gps" aria-hidden="true">📍</div><p class="l-step-text"><strong>Geo-fence verified</strong> — Employee must be within 200m of the location to mark the step complete</p></div>
-          <div class="l-proof-step"><div class="l-step-icon photo" aria-hidden="true">📷</div><p class="l-step-text"><strong>Photo proof required</strong> — App forces camera upload before step can be submitted</p></div>
-          <div class="l-proof-step"><div class="l-step-icon sig" aria-hidden="true">✍️</div><p class="l-step-text"><strong>Customer signature collected</strong> — On-screen signature tied to step and timestamp</p></div>
-          <div class="l-proof-step"><div class="l-step-icon lock" aria-hidden="true">🔒</div><p class="l-step-text"><strong>Tamper-proof audit trail</strong> — Every action timestamped, GPS-stamped, stored permanently</p></div>
+          <div class="l-proof-step"><div class="l-step-icon gps" aria-hidden="true">📍</div><p class="l-step-text"><strong>Geofenced attendance</strong> — Supports employee check-ins</p></div>
+          <div class="l-proof-step"><div class="l-step-icon photo" aria-hidden="true">📷</div><p class="l-step-text"><strong>Photo proof</strong> — Collect a photo for a task step when configured</p></div>
+          <div class="l-proof-step"><div class="l-step-icon sig" aria-hidden="true">✍️</div><p class="l-step-text"><strong>Customer signature</strong> — Collect a signature for a task step when configured</p></div>
+          <div class="l-proof-step"><div class="l-step-icon lock" aria-hidden="true">🔒</div><p class="l-step-text"><strong>Task progress</strong> — Review task status and proof in one place</p></div>
         </div>
       </div>
     </div>
@@ -504,13 +497,13 @@
       </video>
       <div class="l-video-overlay" aria-hidden="true"></div>
       <!-- Play/pause indicator -->
-      <div class="l-video-play-btn" id="video-play-btn"
+      <button type="button" class="l-video-play-btn" id="video-play-btn"
            onclick="toggleShowcaseVideo(document.getElementById('showcase-video'))"
            aria-label="Play / Pause video">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
           <path id="play-icon" d="M8 5v14l11-7z"/>
         </svg>
-      </div>
+      </button>
     </div>
 
     <!-- Feature callouts below video -->
@@ -832,12 +825,12 @@
         </div>
         <div class="l-faq-item" role="listitem">
           <button class="l-faq-q" aria-expanded="false">How is TaskRoom different from other field tracking apps?<span class="l-faq-arrow" aria-hidden="true">▾</span></button>
-          <div class="l-faq-a">Most field tracking apps only log GPS location. TaskRoom also requires photo proof and digital signatures to close out each task step, and uses geofencing to verify attendance is real — so managers get proof of work completed, not just a location pin.</div>
+          <div class="l-faq-a">TaskRoom combines field task tracking with geofenced attendance and photo or signature proof for configured steps. Managers can review task progress in one place.</div>
         </div>
       </div>
     </div>
   </section>
-
+</main>
   <!-- ── FOOTER ────────────────────────────────────────────────── -->
   <footer id="land-footer" role="contentinfo">
     <div class="container">
